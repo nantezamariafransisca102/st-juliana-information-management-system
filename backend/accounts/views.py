@@ -12,7 +12,7 @@ def login(request):
     username = request.data.get('username')
     password = request.data.get('password')
     user = authenticate (
-        username = username
+        username = username,
         password = password
         )
 
