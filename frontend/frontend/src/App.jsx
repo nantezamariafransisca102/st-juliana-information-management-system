@@ -5,10 +5,12 @@ function App() {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [message, setMessage] = useState("");
+  const [loading, setLoading] = useState(false);
 
   const handleLogin = async (e) => {
     e.preventDefault();
     setMessage("");
+    setLoading(true);
 
     try {
       const response = await fetch(
@@ -28,50 +30,82 @@ function App() {
       const data = await response.json();
 
       if (!response.ok) {
-        setMessage(data.error || "Login failed.");
+        setMessage(data.error || "Invalid username or password.");
         return;
       }
 
-      // Save authentication information
       localStorage.setItem("token", data.token);
       localStorage.setItem("user", JSON.stringify(data.user));
 
-      setMessage(`Welcome, ${data.user.username}!`);
+      setMessage(`Welcome, ${data.user.first_name || data.user.username}!`);
 
       console.log("LOGIN SUCCESS:", data);
     } catch (error) {
-      setMessage("Could not connect to the server.");
+      setMessage("Unable to connect to the server.");
       console.error(error);
+    } finally {
+      setLoading(false);
     }
   };
 
   return (
-    <div className="login-page">
-      <div className="login-box">
-        <h1>St Juliana Primary School</h1>
-        <p>School Management Information System</p>
+    <main className="login-page">
+      <section className="login-card">
+        <div className="brand">
+          <div className="brand-mark">SJ</div>
 
-        <form onSubmit={handleLogin}>
+          <h1>St Juliana</h1>
+          <h2>Primary School</h2>
+
+          <p>School Management Information System</p>
+        </div>
+
+        <div className="welcome">
+          <h3>Welcome Back</h3>
+          <p>Sign in to access your account</p>
+        </div>
+
+        <form onSubmit={handleLogin} className="login-form">
+          <label htmlFor="username">Username</label>
+
           <input
+            id="username"
             type="text"
-            placeholder="Username"
+            placeholder="Enter your username"
             value={username}
             onChange={(e) => setUsername(e.target.value)}
+            required
           />
+
+          <label htmlFor="password">Password</label>
 
           <input
+            id="password"
             type="password"
-            placeholder="Password"
+            placeholder="Enter your password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
+            required
           />
 
-          <button type="submit">Login</button>
+          <button type="submit" disabled={loading}>
+            {loading ? "Signing in..." : "Sign In"}
+          </button>
         </form>
 
-        {message && <p>{message}</p>}
-      </div>
-    </div>
+        {message && (
+          <p
+            className={
+              message.startsWith("Welcome") ? "success-message" : "error-message"
+            }
+          >
+            {message}
+          </p>
+        )}
+
+        <footer>© 2026 St Juliana Primary School</footer>
+      </section>
+    </main>
   );
 }
 
