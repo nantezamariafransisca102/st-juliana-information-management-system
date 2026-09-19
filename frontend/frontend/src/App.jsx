@@ -1,12 +1,14 @@
 import { useState } from "react";
 import "./App.css";
+import { BrowserRouter, Routes, Route, Navigate, useNavigate } from "react-router-dom";
+
 
 function App() {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(false);
-
+  const navigate = useNavigate();
   const handleLogin = async (e) => {
     e.preventDefault();
     setMessage("");
@@ -37,7 +39,7 @@ function App() {
       localStorage.setItem("token", data.token);
       localStorage.setItem("user", JSON.stringify(data.user));
 
-      setMessage(`Welcome, ${data.user.first_name || data.user.username}!`);
+      navigate(`/${data.user.role.toLowerCase()}`;)
 
       console.log("LOGIN SUCCESS:", data);
     } catch (error) {
