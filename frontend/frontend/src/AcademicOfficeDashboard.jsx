@@ -2,15 +2,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "./AcademicOfficeDashboard.css";
 
-const classData = [
-    { name: "Pre-Primary", enrolled: 42, capacity: 50 },
-    { name: "Primary 1", enrolled: 48, capacity: 60 },
-    { name: "Primary 2", enrolled: 55, capacity: 60 },
-    { name: "Primary 3", enrolled: 60, capacity: 60 },
-    { name: "Primary 4", enrolled: 42, capacity: 55 },
-    { name: "Primary 5", enrolled: 45, capacity: 60 },
-    { name: "Primary 6", enrolled: 40, capacity: 55 },
-    { name: "Primary 7", enrolled: 35, capacity: 50 },
+
 ];
 
 const activities = [
@@ -293,10 +285,10 @@ function AcademicOfficeDashboard() {
                                                     </strong>
                                                     <span
                                                         className={`capacity-badge ${isFull
-                                                                ? "capacity-full"
-                                                                : isNearFull
-                                                                    ? "capacity-near"
-                                                                    : "capacity-available"
+                                                            ? "capacity-full"
+                                                            : isNearFull
+                                                                ? "capacity-near"
+                                                                : "capacity-available"
                                                             }`}
                                                     >
                                                         {isFull
@@ -311,10 +303,10 @@ function AcademicOfficeDashboard() {
                                             <div className="capacity-track">
                                                 <div
                                                     className={`capacity-fill ${isFull
-                                                            ? "fill-full"
-                                                            : isNearFull
-                                                                ? "fill-near"
-                                                                : ""
+                                                        ? "fill-full"
+                                                        : isNearFull
+                                                            ? "fill-near"
+                                                            : ""
                                                         }`}
                                                     style={{ width: `${percentage}%` }}
                                                 />
