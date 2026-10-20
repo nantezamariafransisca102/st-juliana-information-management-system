@@ -2,7 +2,43 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "./AcademicOfficeDashboard.css";
 
-const classData = [
+
+function MenuIcon({ name }) {
+    const common = {
+        width: 19,
+        height: 19,
+        viewBox: "0 0 24 24",
+        fill: "none",
+        stroke: "currentColor",
+        strokeWidth: 1.7,
+        strokeLinecap: "round",
+        strokeLinejoin: "round",
+        "aria-hidden": true,
+    };
+
+    const paths = {
+        overview: <><path d="m3 10 9-7 9 7" /><path d="M5 9v11h14V9" /><path d="M9 20v-6h6v6" /></>,
+        students: <><circle cx="9" cy="8" r="3" /><path d="M3 20v-1a6 6 0 0 1 12 0v1" /><path d="M16 5.5a3 3 0 0 1 0 5.8" /><path d="M18 14a5 5 0 0 1 3 5v1" /></>,
+        registration: <><path d="M12 5v14M5 12h14" /></>,
+        performance: <><path d="M4 19V5" /><path d="M4 19h17" /><path d="M8 15v-4M13 15V7M18 15V9" /></>,
+        calendar: <><rect x="3.5" y="5" width="17" height="16" rx="2" /><path d="M7.5 3v4M16.5 3v4M3.5 10h17" /></>,
+        profile: <><circle cx="12" cy="8" r="3.2" /><path d="M5 21a7 7 0 0 1 14 0" /></>,
+        logout: <><path d="M10 17l5-5-5-5M15 12H3" /><path d="M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6" /></>,
+    };
+
+    return <svg {...common}>{paths[name]}</svg>;
+}
+
+function HamburgerIcon() {
+    return (
+        <span className="hamburger-lines" aria-hidden="true">
+            <span />
+            <span />
+            <span />
+        </span>
+    );
+}
+\nconst classData = [
     { name: "Pre-Primary", enrolled: 42, capacity: 50 },
     { name: "Primary 1", enrolled: 48, capacity: 60 },
     { name: "Primary 2", enrolled: 55, capacity: 60 },
@@ -35,8 +71,8 @@ const activities = [
 ];
 
 const menuItems = [
-    { label: "Overview", icon: "⌂", path: "/academic_office" },
-    { label: "Students", icon: "♙", path: "/academic-office/students" },
+    { label: "OVERVIEW", icon: "overview", path: "/academic_office" },
+    { label: "STUDENTS", icon: "students", path: "/academic-office/students" },
     {
         label: "Registration",
         icon: "＋",
@@ -56,7 +92,7 @@ const menuItems = [
 
 function AcademicOfficeDashboard() {
     const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
-    const [activeMenu, setActiveMenu] = useState("Overview");
+    const [activeMenu, setActiveMenu] = useState("OVERVIEW");
 
     const navigate = useNavigate();
 
@@ -103,8 +139,8 @@ function AcademicOfficeDashboard() {
                     title={sidebarCollapsed ? "Expand sidebar" : "Collapse sidebar"}
                     aria-label="Toggle sidebar"
                 >
-                    <span>{sidebarCollapsed ? "»" : "«"}</span>
-                    {!sidebarCollapsed && <span>Collapse menu</span>}
+                    <HamburgerIcon />
+                    {!sidebarCollapsed && <span>COLLAPSE MENU</span>}
                 </button>
 
                 <div className="sidebar-section-label">
@@ -120,7 +156,7 @@ function AcademicOfficeDashboard() {
                             onClick={() => handleNavigation(item)}
                             title={sidebarCollapsed ? item.label : ""}
                         >
-                            <span className="menu-icon">{item.icon}</span>
+                            <span className="menu-icon"><MenuIcon name={item.icon} /></span>
                             {!sidebarCollapsed && <span>{item.label}</span>}
                         </button>
                     ))}
@@ -132,8 +168,8 @@ function AcademicOfficeDashboard() {
                         onClick={() => navigate("/academic-office/profile")}
                         title={sidebarCollapsed ? "My Profile" : ""}
                     >
-                        <span className="menu-icon">♙</span>
-                        {!sidebarCollapsed && <span>My Profile</span>}
+                        <span className="menu-icon"><MenuIcon name="profile" /></span>
+                        {!sidebarCollapsed && <span>MY PROFILE</span>}
                     </button>
 
                     <button
@@ -141,8 +177,8 @@ function AcademicOfficeDashboard() {
                         onClick={handleLogout}
                         title={sidebarCollapsed ? "Log out" : ""}
                     >
-                        <span className="menu-icon">↪</span>
-                        {!sidebarCollapsed && <span>Log out</span>}
+                        <span className="menu-icon"><MenuIcon name="logout" /></span>
+                        {!sidebarCollapsed && <span>LOG OUT</span>}
                     </button>
 
                     {!sidebarCollapsed && (
@@ -165,18 +201,6 @@ function AcademicOfficeDashboard() {
                     </div>
 
                     <div className="topbar-actions">
-                        <button
-                            className="notification-button"
-                            title="Notifications"
-                            onClick={() => {
-                                document
-                                    .getElementById("priority-section")
-                                    ?.scrollIntoView({ behavior: "smooth" });
-                            }}
-                        >
-                            ♧ <span className="notification-dot" />
-                        </button>
-
                         <div className="topbar-user">
                             <div className="user-avatar">AO</div>
                             <div>
@@ -191,7 +215,7 @@ function AcademicOfficeDashboard() {
                     <section className="page-heading">
                         <div>
                             <p className="eyebrow">SCHOOL MANAGEMENT SYSTEM</p>
-                            <h1>Good day, Academic Office!</h1>
+                            <h1>Good Day, Academic Office</h1>
                             <p className="page-subtitle">
                                 Here is your school overview and what needs your attention.
                             </p>
@@ -201,13 +225,11 @@ function AcademicOfficeDashboard() {
                             className="primary-button"
                             onClick={() => navigate("/academic-office/registration")}
                         >
-                            <span>＋</span> Register student
+                            <span>＋</span> REGISTER STUDENT
                         </button>
                     </section>
 
                     <section className="term-banner">
-                        <div className="term-icon">▦</div>
-
                         <div className="term-information">
                             <span>CURRENT ACADEMIC TERM</span>
                             <h2>Term 1 · 2026</h2>
@@ -216,7 +238,7 @@ function AcademicOfficeDashboard() {
 
                         <div className="term-progress">
                             <div className="progress-label">
-                                <span>Term progress</span>
+                                <span>TERM PROGRESS</span>
                                 <strong>25%</strong>
                             </div>
                             <div className="progress-track">
@@ -228,7 +250,7 @@ function AcademicOfficeDashboard() {
                     <section className="statistics-grid">
                         <article className="stat-card">
                             <div className="stat-icon green-icon">♙</div>
-                            <div className="stat-label">Total students</div>
+                            <div className="stat-label">TOTAL STUDENTS</div>
                             <div className="stat-value">
                                 {totalStudents.toLocaleString()}
                             </div>
@@ -237,21 +259,21 @@ function AcademicOfficeDashboard() {
 
                         <article className="stat-card">
                             <div className="stat-icon blue-icon">▤</div>
-                            <div className="stat-label">Classes</div>
+                            <div className="stat-label">CLASSES</div>
                             <div className="stat-value">{classData.length}</div>
                             <p className="stat-footnote">Pre-primary to P7</p>
                         </article>
 
                         <article className="stat-card">
                             <div className="stat-icon red-icon">⌂</div>
-                            <div className="stat-label">Full classes</div>
+                            <div className="stat-label">FULL CLASSES</div>
                             <div className="stat-value">{fullClasses}</div>
                             <p className="stat-footnote">Require capacity attention</p>
                         </article>
 
                         <article className="stat-card">
                             <div className="stat-icon amber-icon">✓</div>
-                            <div className="stat-label">Term reminders</div>
+                            <div className="stat-label">TERM REMINDERS</div>
                             <div className="stat-value">{activities.length}</div>
                             <p className="stat-footnote">Activities to follow up</p>
                         </article>
@@ -261,15 +283,15 @@ function AcademicOfficeDashboard() {
                         <article className="content-card class-card">
                             <div className="card-heading">
                                 <div>
-                                    <h2>Student population</h2>
-                                    <p>Enrolment and available spaces by class</p>
+                                    <h2>STUDENT POPULATION</h2>
+                                    <p>ENROLMENT AND AVAILABLE SPACES BY CLASS</p>
                                 </div>
 
                                 <button
                                     className="text-button"
                                     onClick={() => navigate("/academic-office/students")}
                                 >
-                                    View students →
+                                    VIEW STUDENTS →
                                 </button>
                             </div>
 
@@ -293,10 +315,10 @@ function AcademicOfficeDashboard() {
                                                     </strong>
                                                     <span
                                                         className={`capacity-badge ${isFull
-                                                                ? "capacity-full"
-                                                                : isNearFull
-                                                                    ? "capacity-near"
-                                                                    : "capacity-available"
+                                                            ? "capacity-full"
+                                                            : isNearFull
+                                                                ? "capacity-near"
+                                                                : "capacity-available"
                                                             }`}
                                                     >
                                                         {isFull
@@ -311,10 +333,10 @@ function AcademicOfficeDashboard() {
                                             <div className="capacity-track">
                                                 <div
                                                     className={`capacity-fill ${isFull
-                                                            ? "fill-full"
-                                                            : isNearFull
-                                                                ? "fill-near"
-                                                                : ""
+                                                        ? "fill-full"
+                                                        : isNearFull
+                                                            ? "fill-near"
+                                                            : ""
                                                         }`}
                                                     style={{ width: `${percentage}%` }}
                                                 />
@@ -339,14 +361,13 @@ function AcademicOfficeDashboard() {
                             <article className="content-card performance-card">
                                 <div className="card-heading">
                                     <div>
-                                        <h2>Academic performance</h2>
-                                        <p>Overview of recorded class results</p>
+                                        <h2>ACADEMIC PERFORMANCE</h2>
+                                        <p>OVERVIEW OF RECORDED CLASS RESULTS</p>
                                     </div>
                                 </div>
 
                                 <div className="performance-placeholder">
-                                    <div className="performance-placeholder-icon">▥</div>
-                                    <strong>Performance insights</strong>
+                                    <strong>PERFORMANCE INSIGHTS</strong>
                                     <p>
                                         Class comparisons and students needing support will appear
                                         here once assessment results are available.
@@ -357,7 +378,7 @@ function AcademicOfficeDashboard() {
                                             navigate("/academic-office/performance")
                                         }
                                     >
-                                        View performance →
+                                        VIEW PERFORMANCE →
                                     </button>
                                 </div>
                             </article>
@@ -368,8 +389,8 @@ function AcademicOfficeDashboard() {
                             >
                                 <div className="card-heading">
                                     <div>
-                                        <h2>Term priorities</h2>
-                                        <p>Activities to keep on your radar</p>
+                                        <h2>TERM PRIORITIES</h2>
+                                        <p>ACTIVITIES REQUIRING ATTENTION</p>
                                     </div>
                                 </div>
 
@@ -395,7 +416,7 @@ function AcademicOfficeDashboard() {
                                     className="text-button calendar-link"
                                     onClick={() => navigate("/academic-office/calendar")}
                                 >
-                                    Open academic calendar →
+                                    OPEN ACADEMIC CALENDAR →
                                 </button>
                             </article>
                         </div>
